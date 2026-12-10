@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Navigation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/campus-logo.svg" alt="Smart Campus Logo" />
+        <span>
+          Smart Campus Navigation System
+          <span class="brand-subtitle">Digital Wayfinding &amp; Facility Directory</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="map.html">Campus Map</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Dashboard -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">📍 Interactive OpenStreetMap &amp; Shortest-Path Walking Guide</div>
+        <h1>Navigate Your Campus Effortlessly</h1>
+        <p class="hero-lead">
+          Find departments, libraries, laboratories, dining halls, and administrative offices in
+          seconds. Get turn-by-turn walking routes along campus pathways.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="hero-search-wrapper">
+          <form id="home-search-form" class="hero-search-form" autocomplete="off">
+            <input
+              type="text"
+              id="home-search-input"
+              placeholder="Search Library, CS Department, Canteen, Hostel..."
+              aria-label="Search campus buildings"
+            />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+          <div id="home-search-suggestions" class="search-suggestions" role="listbox"></div>
+        </div>
+
+        <!-- Quick Location Shortcuts -->
+        <div class="hero-quick-tags">
+          <a href="map.html?focus=loc-library" class="quick-tag">📚 Library</a>
+          <a href="map.html?focus=loc-cs-dept" class="quick-tag">🎓 CS Department</a>
+          <a href="map.html?focus=loc-admin-office" class="quick-tag">🏛️ Admin Office</a>
+          <a href="map.html?focus=loc-canteen" class="quick-tag">🍽️ Canteen</a>
+          <a href="map.html?focus=loc-auditorium" class="quick-tag">🎭 Auditorium</a>
+        </div>
+      </div>
+
+      <!-- Quick Campus Overview Card -->
+      <aside class="hero-stats-card">
+        <h3>Campus Navigation Dashboard</h3>
+        <p>Instant access to interactive wayfinding, building services, and walking routes.</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-total-locations">10</span>
+            <span class="stat-label">Mapped Facilities</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">12</span>
+            <span class="stat-label">Walkway Junctions</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">Shortest</span>
+            <span class="stat-label">Dijkstra Pathfinding</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">24/7</span>
+            <span class="stat-label">Campus Directory</span>
+          </div>
+        </div>
+        <div class="hero-card-actions">
+          <a href="map.html" class="btn btn-primary">Open Campus Map</a>
+          <a href="facilities.html" class="btn btn-outline">Browse Facilities</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Important Campus Facilities -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Important Campus Facilities</h2>
+          <p>Quickly locate key academic, administrative, and student-life buildings.</p>
+        </div>
+        <a href="facilities.html" class="btn btn-outline">View All Facilities →</a>
+      </div>
+
+      <div id="featured-facilities-grid" class="facilities-grid"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>About Smart Campus Navigation System</h2>
+          <p>
+            Designed for students, faculty, and campus visitors to explore buildings and find
+            accurate pedestrian routes.
+          </p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">🗺️</div>
+          <h3>Interactive Leaflet &amp; OSM</h3>
+          <p>
+            Powered by Leaflet.js and OpenStreetMap tiles with custom category markers, zoom
+            controls, and detailed building popups.
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🧭</div>
+          <h3>Walkway Shortest-Path</h3>
+          <p>
+            Computes the shortest route along paved campus walkways using Dijkstra's algorithm,
+            complete with walking distance, time, and turn-by-turn directions.
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🔍</div>
+          <h3>Smart Facility Search</h3>
+          <p>
+            Filter and search departments, laboratories, classrooms, hostels, parking, and
+            administrative offices by name, block code, or service.
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">🛠️</div>
+          <h3>Admin Management</h3>
+          <p>
+            Authorized administrators can add, edit, or remove campus locations and update facility
+            details directly via LocalStorage persistence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Smart Campus Navigation System</span>
+      <span>Built with HTML5, CSS3, JavaScript, Leaflet.js &amp; OpenStreetMap</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

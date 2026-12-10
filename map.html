@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Map &amp; Route Navigation | Smart Campus Navigation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/campus-logo.svg" alt="Smart Campus Logo" />
+        <span>
+          Smart Campus Navigation System
+          <span class="brand-subtitle">Interactive Map &amp; Walking Directions</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html" class="active">Campus Map</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Map Workspace -->
+  <main class="map-workspace">
+    <!-- Sidebar: Search, Route Planner & Facility Details -->
+    <aside class="map-sidebar">
+      <!-- Location Search -->
+      <section class="sidebar-section">
+        <h2>🔍 Search Campus Location</h2>
+        <div style="position: relative;">
+          <input
+            type="text"
+            id="map-search-input"
+            class="form-control"
+            placeholder="Search Library, Canteen, CS Dept..."
+            autocomplete="off"
+            aria-label="Search campus location"
+          />
+          <div id="map-search-suggestions" class="search-suggestions"></div>
+        </div>
+      </section>
+
+      <!-- Route Navigation -->
+      <section class="sidebar-section">
+        <h2>🧭 Walking Route Navigation</h2>
+        <div class="form-group">
+          <label for="route-start">Starting Location</label>
+          <select id="route-start" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="route-end">Destination</label>
+          <select id="route-end" class="form-control"></select>
+        </div>
+
+        <div class="route-actions">
+          <button type="button" id="find-route-btn" class="btn btn-primary btn-sm">
+            Get Directions
+          </button>
+          <button type="button" id="swap-route-btn" class="btn btn-outline btn-sm" title="Swap start and destination">
+            ⇅ Swap
+          </button>
+          <button type="button" id="clear-route-btn" class="btn btn-outline btn-sm">
+            Clear
+          </button>
+        </div>
+
+        <div id="route-result" class="route-summary-card" style="display: none;"></div>
+      </section>
+
+      <!-- Facility Information Panel -->
+      <section class="sidebar-section facility-info-panel">
+        <h3>🏢 Facility Information</h3>
+        <div id="facility-info-content" class="info-placeholder">
+          Click any marker on the campus map or search a building above to view its description,
+          available services, and location details.
+        </div>
+      </section>
+    </aside>
+
+    <!-- Interactive Leaflet Map -->
+    <section class="map-container-wrapper" aria-label="Interactive Campus Map">
+      <div id="campus-map"></div>
+      <div class="map-floating-controls">
+        <button type="button" id="reset-view-btn" class="map-chip-btn">
+          🎯 Reset Campus View
+        </button>
+        <button type="button" id="toggle-paths-btn" class="map-chip-btn">
+          🦶 Hide Walkways
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

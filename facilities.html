@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Facilities | Smart Campus Navigation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/campus-logo.svg" alt="Smart Campus Logo" />
+        <span>
+          Smart Campus Navigation System
+          <span class="brand-subtitle">Digital Wayfinding &amp; Facility Directory</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Campus Map</a></li>
+        <li><a href="facilities.html" class="active">Facilities</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Campus Facilities Directory</h1>
+      <p>
+        Explore all departments, offices, laboratories, dining areas, and student services across
+        campus.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="search-input-box">
+          <input
+            type="text"
+            id="facilities-search-input"
+            placeholder="Filter by name, building code, or service..."
+            aria-label="Filter campus facilities"
+          />
+        </div>
+        <div id="category-filters" class="filter-pills"></div>
+      </div>
+
+      <p id="facilities-count" class="facility-meta-line" style="margin-bottom: 16px;"></p>
+
+      <div id="facilities-directory-grid" class="facilities-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Smart Campus Navigation System</span>
+      <span><a href="map.html">Open Interactive Map →</a></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

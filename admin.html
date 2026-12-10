@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Smart Campus Navigation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Leaflet CSS for Admin Coordinate Picker -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="assets/campus-logo.svg" alt="Smart Campus Logo" />
+        <span>
+          Smart Campus Navigation System
+          <span class="brand-subtitle">Administrator Location Manager</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Campus Map</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="admin.html" class="active nav-admin-link">Admin</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1>Campus Admin Dashboard</h1>
+        <p>Add new campus locations, update building descriptions, and manage facility data.</p>
+      </div>
+      <div id="admin-header-actions" style="display:none; gap:10px;">
+        <button type="button" id="reset-defaults-btn" class="btn btn-outline btn-sm">
+          ↺ Reset Sample Data
+        </button>
+        <button type="button" id="admin-logout-btn" class="btn btn-danger btn-sm">
+          🔒 Lock Admin
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Admin Authentication Gate -->
+    <section id="admin-auth-gate" class="card admin-auth-gate">
+      <h2>🔐 Administrator Access</h2>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:16px;">
+        Enter the administrator passcode to add, edit, or delete campus locations.
+        <br />
+        <small style="color:var(--text-muted);">Demo passcode: <code>admin123</code></small>
+      </p>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-passcode">Passcode</label>
+          <input
+            type="password"
+            id="admin-passcode"
+            class="form-control"
+            placeholder="Enter admin123"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          Unlock Admin Panel
+        </button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard Workspace -->
+    <section id="admin-dashboard" class="admin-layout" style="display:none;">
+      <!-- Left: Add / Edit Location Form -->
+      <div class="card">
+        <h2 id="form-title">➕ Add New Campus Location</h2>
+        <form id="location-form">
+          <input type="hidden" id="loc-id" />
+
+          <div class="form-group">
+            <label for="loc-name">Facility / Building Name *</label>
+            <input
+              type="text"
+              id="loc-name"
+              class="form-control"
+              placeholder="e.g., Mechanical Engineering Block"
+              required
+            />
+          </div>
+
+          <div class="coord-grid">
+            <div class="form-group">
+              <label for="loc-category">Category *</label>
+              <select id="loc-category" class="form-control" required>
+                <option value="Academic">Academic</option>
+                <option value="Administration">Administration</option>
+                <option value="Library">Library</option>
+                <option value="Laboratories">Laboratories</option>
+                <option value="Dining">Dining</option>
+                <option value="Events">Events</option>
+                <option value="Residential">Residential</option>
+                <option value="Parking">Parking</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="loc-code">Building Code</label>
+              <input
+                type="text"
+                id="loc-code"
+                class="form-control"
+                placeholder="e.g., Block B · ME-01"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loc-details">Location Details (Wing / Floor)</label>
+            <input
+              type="text"
+              id="loc-details"
+              class="form-control"
+              placeholder="e.g., East Academic Wing, Ground Floor"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loc-timings">Operating Hours</label>
+            <input
+              type="text"
+              id="loc-timings"
+              class="form-control"
+              placeholder="e.g., 8:30 AM – 5:30 PM"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="loc-description">Description *</label>
+            <textarea
+              id="loc-description"
+              class="form-control"
+              rows="3"
+              placeholder="Brief overview of the building and its purpose..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="loc-services">Available Services (comma-separated)</label>
+            <input
+              type="text"
+              id="loc-services"
+              class="form-control"
+              placeholder="e.g., Lecture Halls, Wi-Fi, CAD Lab"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Click Map to Pick Coordinates</label>
+            <div id="admin-picker-map"></div>
+          </div>
+
+          <div class="coord-grid">
+            <div class="form-group">
+              <label for="loc-lat">Latitude *</label>
+              <input
+                type="number"
+                step="any"
+                id="loc-lat"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="loc-lng">Longitude *</label>
+              <input
+                type="number"
+                step="any"
+                id="loc-lng"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="loc-featured" />
+            <label for="loc-featured" style="margin:0; cursor:pointer;">
+              Feature on Home Page dashboard
+            </label>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button type="submit" id="save-loc-btn" class="btn btn-primary" style="flex:1;">
+              Save Location
+            </button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-outline" style="display:none;">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Existing Locations Table -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <h2 style="margin:0;">📋 Campus Locations (<span id="admin-loc-count">0</span>)</h2>
+          <input
+            type="text"
+            id="admin-table-search"
+            class="form-control"
+            style="max-width:260px;"
+            placeholder="Filter locations..."
+          />
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Facility</th>
+                <th>Category</th>
+                <th>Coordinates</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-locations-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Smart Campus Navigation System</span>
+      <span>Changes are saved automatically to browser LocalStorage</span>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
